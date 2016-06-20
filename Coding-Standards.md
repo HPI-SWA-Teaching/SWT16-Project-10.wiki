@@ -38,7 +38,7 @@
 returns statement1 when boolean is true and otherwise returns statement2
 
 	^ collection detect: [ :currentElement | boolean]
-	ifFound: [ :currentElement| statement1 ]
+	ifFound: [ :currentElement | statement1 ]
 	ifNone: [ statement2 ]
 returns statement1 when an element for which boolean evaluates to true is found and otherwise returns statement2
 
