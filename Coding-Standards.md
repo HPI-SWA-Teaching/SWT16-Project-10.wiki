@@ -28,7 +28,7 @@
 
 ##detect:
 	collection detect: [ :currentElement | boolean]
-	ifFound: [ :currentElement| statement1 ]
+	ifFound: [ :currentElement | statement1 ]
 	ifNone: [ statement2 ]
 
 #returning values in blocks
