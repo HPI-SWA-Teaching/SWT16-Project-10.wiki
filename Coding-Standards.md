@@ -1,5 +1,5 @@
 #If-Else
-##one liner
+##one line
 	boolean
 		ifTrue: [ statement1 ]
 		ifFalse: [ statement2 ]
