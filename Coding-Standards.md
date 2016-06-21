@@ -1,10 +1,65 @@
-#If-Else
-##one line
+#Naming
+##instance variables
+- camelCase
+- choose descriptive names
+
+##methods
+- accessors named like the instance variable
+  - good: maxHeight
+  - bad: setMaxHeight
+- default/start constants with 'default' prefix
+  - good: defaultHeight
+  - bad: startHeight
+- camelCase
+- list parameters without unnecessary fillers
+  - good: createObjectForName:width:height:
+  - bad: createObjectForName:withWidth:withHeight:
+
+##classes
+- with prefix 'SB'
+  - good: SBClassOne
+  - bad: StatBenchClassTwo
+
+##packages
+- with prefix 'StatBench-'
+  - good: StatBench-PackageOne
+  - bad: SBPackageTwo
+
+#Formatting
+##Spacing
+- '[]' with spaces before and after code
+  - [ :el | statement1 ]
+- '{}' with space before and after code
+  - { 1 . 2 . 3 }
+- '()' without spaces before and after code
+  - 1 + (2 * 3)
+- spaces before and after binary operators
+  - 1 + 2
+- no dot at the end of methods
+- space between return operator and other statements
+  - ^ 123
+
+##Cascades
+cascade multiple calls to the same object and long methods
+
+	self
+		statement1;
+		statement2;
+		statement3.
+
+	self
+		thisMethod: parameter1
+		isLong: parameter2
+		veryLong: parameter3
+		
+
+##ifTrue:ifFalse:
+###one line
 	boolean
 		ifTrue: [ statement1 ]
 		ifFalse: [ statement2 ]
 
-##with more content
+###multiple lines
 	boolean
 		ifTrue: [
 			statement1.
@@ -13,35 +68,52 @@
 			statement3.
 			statement4 ]
 
-#Collection blocks
-##do: (and other single block commands such as select: and collect:)
+##Collection blocks
+###single block commands (like do:, select:, collect:)
 	collection do: [ :currentElement |
 		statement1.
 		statement2 ]
 
-## select: thenDo:
+###multiple block commands (like select:thenDo:, select:thenCollect:)
 	collection select: [ :currentElement |
 		boolean ]
 	thenDo:  [ :currentElement |
 		statement1.
 		statement2 ]
 
-##detect:
+###detect: blocks
 	collection detect: [ :currentElement | boolean]
 	ifFound: [ :currentElement | statement1 ]
 	ifNone: [ statement2 ]
 
-#returning values in blocks
+##Returning values
+###returning values with blocks
+good:
+
 	^ boolean
 		ifTrue: [ statement1 ]
 		ifFalse: [ statement3 ]
-returns statement1 when boolean is true and otherwise returns statement2
 
-	^ collection detect: [ :currentElement | boolean]
+bad:
+
+	boolean
+		ifTrue: [ ^ statement1 ]
+		ifFalse: [ ^ statement2 ]
+
+good:
+
+	^ collection detect: [ :currentElement | boolean ]
 	ifFound: [ :currentElement | statement1 ]
 	ifNone: [ statement2 ]
-returns statement1 when an element for which boolean evaluates to true is found and otherwise returns statement2
+
+bad:
+
+	collection detect: [ :currentElement | boolean ]
+	ifFound: [ :currentElement | ^ statement1 ]
+	ifNone: [ ^ statement2 ]
+
+
+good: 
 
 	^ collection select: [ :currentElement |
 		boolean ]
-returns all elements of collection for which boolean evaluates to true
