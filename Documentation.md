@@ -13,10 +13,10 @@ See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` 
 ####writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter
 With this method `SBTable` instances can be written to a WriteStream (`fileStream`). If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
 
-####readCSVFile: filename header: hasHeader
+####writeTable: aTable toCSVFile: fileName header: aBoolean
 See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `','`.
 
-####readTSVFile: filename header: hasHeader
+####writeTable: aTable toTSVFile: fileName header: aBoolean
 See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `Character tab`.
 
 #StabBench-Math
