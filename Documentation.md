@@ -100,16 +100,16 @@ Perform the comparison functions one would expect. If used with non-SBNumbers th
 	5 < a	"throws an error"
 
 ####asInteger
-Returns numerical value as an Integer. If `isAPFloat` is true value will be truncated.
+Returns numerical value as an Integer. If `isAPFloat` is true, the value will be truncated.
 
 ####asString
 Returns numerical value as a String.
 
 ####asStringWithPrecision: exponent
-Returns numerical value as a String. If `isAPFloat` is true the fraction part will have `exponent` many decimal places. This value may become unaccurate with a large `exponent`.
+Returns numerical value as a String. If `isAPFloat` is true, the fraction part will have `exponent` many decimal places. This value may become unaccurate with a large `exponent`.
 
 ####asUnpreciseFloat
-Returns numerical value as Smalltalk Float. If the value has too many decimal places they will be truncated.
+Returns numerical value as Smalltalk Float. If the value has too many decimal places, they will be truncated.
 
 ####changeToArbitraryPrecisionFloat
 Sets `floatValue` to an ArbitraryPrecisionFloat with the current numerical value and sets `isAPFloat` to `true`.
