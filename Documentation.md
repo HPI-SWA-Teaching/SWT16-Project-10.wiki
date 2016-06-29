@@ -19,12 +19,57 @@ See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCha
 ####writeTable: aTable toTSVFile: fileName header: aBoolean
 See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `Character tab`.
 
-#StabBench-Math
+#StatBench-Math
 ##SBNumber
+SBNumber is a subclass of Magnitude.
 ###class methods
+####newFromFloat: aFloat
+Returns a SBNumber with the value of `aFloat` saved as ArbitraryPrecisionFloat.
+
+####newFromInt: anInteger
+Returns a SBNumber with the value of `anInteger` saved as Integer.
+
+####newFromNumber: aNumber
+Returns a SBNumber with the value of `aNumber`. If `aNumber` is a SBNumber itself it is returned. If `aNumber` is any other Number then a SBNumber with its value either as Integer or as ArbitraryPrecisionFloat is returned
+
+####newFromString: aString
+If `aString` is formatted in a valid number format (e.g. no characters, only one decimal point) then this method will return a SBNumber with the value of `aString` interpreted as a number.
 
 ###instance methods
+####value
+Returns numerical value. If `isAPFloat` is set to true `floatValue` is returned, otherwise `intValue` is returned.
 
+####+, -, *, /
+Perform the arithmetic operations one would expect. If used with non-SBNumbers the SBNumber should be on the left side of the operation.
+
+	a := SBNumber newFromNumber: 1.
+	a := a * 5.	"returns a * 5"
+	a := 5 * a	"throws an error"
+
+####<, <=, =, >=, >
+Perform the comparison functions one would expect. If used with non-SBNumbers the SBNumber should be on the left side of the operation.
+
+	a := SBNumber newFromNumber: 2.
+	a < 5.	"returns true"
+	5 < a	"throws an error"
+
+####asInteger
+Returns numerical value as an Integer. If `isAPFloat` is true value will be truncated.
+
+####asString
+Returns numerical value as a String.
+
+####asStringWithPrecision: exponent
+Returns numerical value as a String. If `isAPFloat` is true the fraction part will have `exponent` many decimal places. This value may become unaccurate with a large `exponent`.
+
+####asUnpreciseFloat
+Returns numerical value as Smalltalk Float. If the value has too many decimal places they will be truncated.
+
+####changeToArbitraryPrecisionFloat
+Sets `floatValue` to an ArbitraryPrecisionFloat with the current numerical value and sets `isAPFloat` to `true`.
+
+####changeToInteger
+Sets `intValue` to an Integer with the current numerical value (fraction part will be truncated) and sets `isAPFloat` to `false`.
 
 ##SBStatFunctions
 ###class methods
