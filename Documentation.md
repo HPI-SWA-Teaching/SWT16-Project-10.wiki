@@ -123,3 +123,14 @@ Reformats the contained `SBDiagram` to another diagram type (specified in `aSymb
 
 ####changeYRangeTo: aNumber
 Rescales the contained `SBDiagram` to another Y-value scale. The maximal displayable value should be given in `aNumber`.
+
+##SBTableWindow
+###class methods
+####openTable: aTable
+Opens a `SystemWindow` which contains a `SBTableDisplay` with the table as its contents. This `SBTableDisplay` contains the contents of the table with the column names if these exist. It also calculates and displays min, max, mean, papeMedian, standardDeviation and variance for every column that contains only numbers. The minimum of each column will be highlighted green, the papeMedian will be highlighted yellow and the maximum will be highlighted red.
+
+Also returns the Instance which has the SystemWindow as its instance variable.
+
+###instance methods
+####updateContent
+Refills the `SBTableDisplay` contents with the current contents of the set table (with which the `SBTableWindow` was openend). The statistical values will also be recalculated. Used if the table contents are changed.
