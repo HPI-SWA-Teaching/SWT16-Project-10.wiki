@@ -2,7 +2,7 @@
 ##SBTable
 ###Class methods
 ####isEntryANumber: anEntry
-This method desides if an Entry gives as `anEntry` is a Number. 
+This method decides if an Entry gives as `anEntry` is a Number. 
 
 ###Instance methods
 ####detectFactorsForColumn: aColumn
