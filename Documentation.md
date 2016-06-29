@@ -2,47 +2,72 @@
 ##SBTable
 ###Class methods
 ####isEntryANumber: anEntry
-This method decides if an Entry gives as `anEntry` is a Number. 
+Returns a boolean whether or not `anEntry` is string which his a properly formatted number.
 
 ###Instance methods
 ####detectFactorsForColumn: aColumn
-Returns true if the Column `aColumn` is a factor and false otherwise.
+Returns boolean whether or not the Column with the index `aColumn` is a factor and returns nil if the column does not exist.
+
 ####maxForColumn: aColumn
-This method returns the maximum value for the column `aColumn`. If the column does not exists the method returns nil.
+This method returns the maximum value for the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
 ####minForColumn: aColumn
-This method returns the minimum value for the column `aColumn`. If the column does not exists the method returns nil.
+This method returns the minimum value for the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
 ####meanForColumn: aColumn
-This method returns the mean value for the column `aColumn`. If the column does not exists the method returns nil.
+This method returns the mean value for the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
 ####medianForColumn: aColumn
-This method returns the median of the column `aColumn`. For more information see SBStatFunctions>>median.
+This method returns the median of the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
+For more information about the median see SBStatFunctions>>median.
+
 ####papeMedianForColumn: 
-This method returns the in population median of the column `aColumn`. For more information see SBStatFunctions>>papeMedian.
+This method returns the papeMedian of the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
+For more information about the papeMedian see SBStatFunctions>>papeMedian.
+
 ####standardDeviationForColumn: aColumn
-This method returns the standard deviation of the column `aColumn`. If the column does not exists the method returns nil.
+This method returns the standard deviation of the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
 ####varianceForColumn: aColumn
-This method returns the variance for the column `aColumn`. If the column does not exists the method returns nil.
+This method returns the variance for the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+
 ####printToTranscript
-This method prints the SBTable to the Transcript.
+This method prints the contents of the `SBTable` to the Transcript.
+
 ####addColumnIfAbsent: columnIndex toRow: rowIndex
 This method adds a new column with index `columnIndex` into the row `rowIndex` and fills the new column with nil. Every not existing column between the maximum column of `rowIndex` and `columnIndex` are filled with nil.
-####addColumnIfAbsent: columnIndex toRow: rowIndex withValue: aValue
-Adds a new column with index `columnIndex` to the row `rowIndex` (see SBTable>>addColumnIfAbsent: columnIndex toRow: rowIndex) and fills the new entry with `aValue`.
-####addColumnName: aString
-This methods adds the string `aString` into the column names.
+
+####addColumnIfAbsent: columnIndex toRow: rowIndex value: aValue
+Adds a new column with index `columnIndex` to the row `rowIndex` (see SBTable>>addColumnIfAbsent: columnIndex toRow: rowIndex) and fills the new entry with `aValue`. If the column does not exist in the given row, the column will be extended to fit the new size (e.g. row with length of 1 and `columnIndex` = 3 => 2 columns will be added to the row).
+
+####addColumnIfAbsent: columnIndex toRow: rowIndex value: aValue raw: aBoolean
+If `aBoolean` is true `aValue` will be inserted as is otherwise a `SBNumber` with the value of `aValue` will be inserted at the given position (see SBTable>>addColumnIfAbsent: columnIndex toRow: rowIndex withValue: aValue).
+
 ####addRowIfAbsent: rowIndex
-This method adds a new row with the index `rowIndex` to the table. Every not existing row between the maximum row and `rowIndex` are added, too.
+This method adds a new row with the index `rowIndex` to the table. If `rowIndex` is out of bounds then <`rowIndex` - current number of rows> many empty rows will be added.
+
 ####addRowWithSize: rowSize
 This method adds a new row to the table with the size `rowSize`.
-####addRows: rowNumber withSize: rowSize
-This method adds a row `rowNumber` times with the size `rowSize` (see SBTable>>addRowWithSize: rowSize)
+
+####addRows: rowNumber size: rowSize
+This method adds `rowNumber` many rows with the size `rowSize` (see SBTable>>addRowWithSize: rowSize).
+
 ####count: aValue inColumn: aColumn
-This method returns the quantity of `aValue` in column `aColumn`.
+This method returns the number of occurrences of `aValue` in the column with the index `aColumn`.
+
 ####searchForAll: aValue inColumn: aColumn
-This method returns a Dictionary of the row index pointing to the row where the column `aColumn` contains the value `aValue`.
+This method returns a Dictionary of the row index pointing to the row where the column with the index `aColumn` contains the value `aValue`.
+
 ####searchForFirst: aValue inColumn: aColumn
-This method returns the row where the value `aValue` was found first in column `aColumn`.
+This method returns the first occurrence of a row where the value at the column with the index `aColumn` equals `aValue`.
+
 ####searchForLast: aValue inColumn: aColumn
-This method returns the row where the value `aValue` was found last in column `aColumn`.
+This method returns the last occurrence of a row where the value at the column with the index `aColumn` equals `aValue`.
+
+####does: aValue existInColumn: aColumn
+Returns whether or not the column with the index `aColumn` contains `aValue`.
 
 #StatBench-IO
 ##SBFileParser
