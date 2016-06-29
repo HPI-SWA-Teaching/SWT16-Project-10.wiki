@@ -1,3 +1,49 @@
+#StatBench-Data
+##SBTable
+###Class methods
+####isEntryANumber: anEntry
+This method desides if an Entry gives as `anEntry` is a Number. 
+
+###Instance methods
+####detectFactorsForColumn: aColumn
+Returns true if the Column `aColumn` is a factor and false otherwise.
+####maxForColumn: aColumn
+This method returns the maximum value for the column `aColumn`. If the column does not exists the method returns nil.
+####minForColumn: aColumn
+This method returns the minimum value for the column `aColumn`. If the column does not exists the method returns nil.
+####meanForColumn: aColumn
+This method returns the mean value for the column `aColumn`. If the column does not exists the method returns nil.
+####medianForColumn: aColumn
+This method returns the median of the column `aColumn`. For more information see SBStatFunctions>>median.
+####papeMedianForColumn: 
+This method returns the in population median of the column `aColumn`. For more information see SBStatFunctions>>papeMedian.
+####standardDeviationForColumn: aColumn
+This method returns the standard deviation of the column `aColumn`. If the column does not exists the method returns nil.
+####varianceForColumn: aColumn
+This method returns the variance for the column `aColumn`. If the column does not exists the method returns nil.
+####printToTranscript
+This method prints the SBTable to the Transcript.
+####addColumnIfAbsent: columnIndex toRow: rowIndex
+This method adds a new column with index `columnIndex` into the row `rowIndex` and fills the new column with nil. Every not existing column between the maximum column of `rowIndex` and `columnIndex` are filled with nil.
+####addColumnIfAbsent: columnIndex toRow: rowIndex withValue: aValue
+Adds a new column with index `columnIndex` to the row `rowIndex` (see SBTable>>addColumnIfAbsent: columnIndex toRow: rowIndex) and fills the new entry with `aValue`.
+####addColumnName: aString
+This methods adds the string `aString` into the column names.
+####addRowIfAbsent: rowIndex
+This method adds a new row with the index `rowIndex` to the table. Every not existing row between the maximum row and `rowIndex` are added, too.
+####addRowWithSize: rowSize
+This method adds a new row to the table with the size `rowSize`.
+####addRows: rowNumber withSize: rowSize
+This method adds a row `rowNumber` times with the size `rowSize` (see SBTable>>addRowWithSize: rowSize)
+####count: aValue inColumn: aColumn
+This method returns the quantity of `aValue` in column `aColumn`.
+####searchForAll: aValue inColumn: aColumn
+This method returns a Dictionary of the row index pointing to the row where the column `aColumn` contains the value `aValue`.
+####searchForFirst: aValue inColumn: aColumn
+This method returns the row where the value `aValue` was found first in column `aColumn`.
+####searchForLast: aValue inColumn: aColumn
+This method returns the row where the value `aValue` was found last in column `aColumn`.
+
 #StatBench-IO
 ##SBFileParser
 ###Class methods
@@ -11,13 +57,13 @@ See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` 
 See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. You can also specify an absolute path. The separator defaults to `Character tab`.
 
 ####writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter
-With this method `SBTable` instances can be written to a `StandardFileStream` (`fileStream`). All data in the given fileStream will be overridden! If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
+With this method `SBTable` instances can be written to a `StandardFileStream` (`fileStream`). If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
 
 ####writeTable: aTable toCSVFile: fileName header: aBoolean
-See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. If there already is a file with that name, it will be overridden! The separator defaults to `','` (a single comma).
+See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `','` (a single comma).
 
 ####writeTable: aTable toTSVFile: fileName header: aBoolean
-See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. If there already is a file with that name, it will be overridden! The separator defaults to `Character tab`.
+See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `Character tab`.
 
 #StatBench-Math
 ##SBNumber
