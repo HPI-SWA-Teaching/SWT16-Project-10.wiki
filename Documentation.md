@@ -11,13 +11,13 @@ See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` 
 See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. You can also specify an absolute path. The separator defaults to `Character tab`.
 
 ####writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter
-With this method `SBTable` instances can be written to a `StandardFileStream` (`fileStream`). If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
+With this method `SBTable` instances can be written to a `StandardFileStream` (`fileStream`). All data in the given fileStream will be overridden! If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
 
 ####writeTable: aTable toCSVFile: fileName header: aBoolean
-See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `','` (a single comma).
+See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. If there already is a file with that name, it will be overridden! The separator defaults to `','` (a single comma).
 
 ####writeTable: aTable toTSVFile: fileName header: aBoolean
-See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `Character tab`.
+See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. If there already is a file with that name, it will be overridden! The separator defaults to `Character tab`.
 
 #StatBench-Math
 ##SBNumber
