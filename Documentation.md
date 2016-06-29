@@ -98,3 +98,28 @@ Returns block which when executed returns the standard of the input Collection.
 
 ####variance
 Returns block which when executed returns the variance of the input Collection.
+
+#StatBench-UI
+##SBDiagramWindow
+###Class methods
+####openDiagramWithXValues: xValues yValues: yValues type: aSymbol
+Opens an `SystemWindow` that contains a `SBDiagram`. Depending on the type (`aSymbol`), a different diagram will be drawn.
+
+####openBarDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex
+See `openDiagramWithXValues: xValues yValues: yValues type: aSymbol`. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes. The type (`aSymbol`) defaults to `#bar`.
+
+####openBarDiagramWithTable: aTable yColumn: yIndex
+See `openBarDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex`. The values for the given column (`yIndex`) will be automatically extracted and used for the values Y axis. The X values will be incremented integers, starting at 1. The type (`aSymbol`) defaults to `#bar`.
+
+####openLineDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex
+See `openDiagramWithXValues: xValues yValues: yValues type: aSymbol`. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes. The type (`aSymbol`) defaults to `#line`.
+
+####openLineDiagramWithTable: aTable yColumn: yIndex
+See `openLineDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex`. The values for the given column (`yIndex`) will be automatically extracted and used for the values Y axis. The X values will be incremented integers, starting at 1. The type (`aSymbol`) defaults to `#line`.
+
+###Instance methods
+####changeTypeTo: aSymbol
+Reformats the contained `SBDiagram` to another diagram type (specified in `aSymbol`). It will automatically be updated.
+
+####changeYRangeTo: aNumber
+Rescales the contained `SBDiagram` to another Y-value scale. The maximal displayable value should be given in `aNumber`.
