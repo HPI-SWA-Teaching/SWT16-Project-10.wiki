@@ -1,8 +1,24 @@
+#ArbitraryPrecisionFloat
+##ArbitraryPrecisionFloat
+###instance methods
+####asString
+Prints the contents formatted as Smalltalk-Float (may become unprecise) as String.
+
+#Kernel-Numbers
+##Number
+###class methods
+These methods are StatBench-Math extensions.
+####isStringANumber: aString
+Returns whether or not `aString` can be interpreted as a number.
+
+####readArbitraryPrecisionFloatFrom: aString
+Returns an ArbitraryPrecisionFloat with the value of `aString` if aString is a Float value. Otherwise returns the default `Number>>readFrom:`.
+
 #StatBench-Data
 ##SBTable
 ###Class methods
-####isEntryANumber: anEntry
-Returns a boolean whether or not `anEntry` is string which his a properly formatted number.
+####indexCollectionFor: yValues
+Returns a Collection which contains the elements 1..n with n = yValues size.
 
 ###Instance methods
 ####detectFactorsForColumn: aColumn
@@ -69,79 +85,7 @@ This method returns the last occurrence of a row where the value at the column w
 ####does: aValue existInColumn: aColumn
 Returns whether or not the column with the index `aColumn` contains `aValue`.
 
-#StatBench-IO
-##SBFileParser
-###Class methods
-####readCSVStream: inStream header: hasHeader separator: aCharacter
-With this method CSV files can be opened as a `SBTable`. `inStream` is a `ReadStream` instance that contains CSV data. `hasHeader` is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
-
-####readCSVFile: filename header: hasHeader
-See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. You can also specify an absolute path. The separator defaults to `','` (a single comma).
-
-####readTSVFile: filename header: hasHeader
-See `readCSVFile: inStream header: hasHeader separator: aCharacter`. `inStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. You can also specify an absolute path. The separator defaults to `Character tab`.
-
-####writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter
-With this method `SBTable` instances can be written to a `StandardFileStream` (`fileStream`). If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
-
-####writeTable: aTable toCSVFile: fileName header: aBoolean
-See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `','` (a single comma).
-
-####writeTable: aTable toTSVFile: fileName header: aBoolean
-See `writeTable: aTable toCSVStream: fileStream header: aBoolean seperator: aCharacter`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `Character tab`.
-
 #StatBench-Math
-##SBNumber
-SBNumber is a subclass of Magnitude.
-###class methods
-####newFromFloat: aFloat
-Returns a SBNumber with the value of `aFloat` saved as ArbitraryPrecisionFloat.
-
-####newFromInt: anInteger
-Returns a SBNumber with the value of `anInteger` saved as Integer.
-
-####newFromNumber: aNumber
-Returns a SBNumber with the value of `aNumber`. If `aNumber` is a SBNumber itself it is returned. If `aNumber` is any other Number then a SBNumber with its value either as Integer or as ArbitraryPrecisionFloat is returned
-
-####newFromString: aString
-If `aString` is formatted in a valid number format (e.g. no characters, only one decimal point) then this method will return a SBNumber with the value of `aString` interpreted as a number.
-
-###instance methods
-####value
-Returns numerical value. If `isAPFloat` is set to true `floatValue` is returned, otherwise `intValue` is returned.
-
-####+, -, *, /
-Perform the arithmetic operations one would expect. If used with non-SBNumbers the SBNumber should be on the left side of the operation.
-
-	a := SBNumber newFromNumber: 1.
-	a := a * 5.	"returns a * 5"
-	a := 5 * a	"throws an error"
-
-####<, <=, =, >=, >
-Perform the comparison functions one would expect. If used with non-SBNumbers the SBNumber should be on the left side of the operation.
-
-	a := SBNumber newFromNumber: 2.
-	a < 5.	"returns true"
-	5 < a	"throws an error"
-
-####asInteger
-Returns numerical value as an Integer. If `isAPFloat` is true, the value will be truncated.
-
-####asString
-Returns numerical value as a String.
-
-####asStringWithPrecision: exponent
-Returns numerical value as a String. If `isAPFloat` is true, the fraction part will have `exponent` many decimal places. This value may become unaccurate with a large `exponent`.
-
-####asUnpreciseFloat
-Returns numerical value as Smalltalk Float. If the value has too many decimal places, they will be truncated.
-
-####changeToArbitraryPrecisionFloat
-Sets `floatValue` to an ArbitraryPrecisionFloat with the current numerical value and sets `isAPFloat` to `true`.
-
-####changeToInteger
-Sets `intValue` to an Integer with the current numerical value (fraction part will be truncated) and sets `isAPFloat` to `false`.
-
 ##SBStatFunctions
 ###class methods
 SBStatFunctions class methods return blocks which accept a Collection as input and calculate a function on the Collection and return the result. Genrelly the input Collection should contain numerical elements. Some functions may work on other kinds of elements (such as Strings).
@@ -170,30 +114,73 @@ Returns block which when executed returns the standard of the input Collection.
 ####variance
 Returns block which when executed returns the variance of the input Collection.
 
+#StatBench-Diagrams
+##SBDiagram
+###Class methods
+####newBarDiagram
+Creates a SBDiagram with a SBBarStrategy.
+
+####newLineDiagram
+Creates a SBDiagram with a SBLineStrategy.
+
+####newScatterDiagramColorValues: colorCollection
+Creates a SBDiagram with a SBScatterStrategy. `colorCollection` will be used as Collection for the colouring of the points.
+
+###Instance Methods
+####exportDiagramAsPNG
+Exports its current content to a .png with a timestamp as its name.
+
+####exportDiagramAsPNGNamed: fileName
+Exports its current content to a .png with the specified name.
+
+##SBDrawStrategy
+Superclass of different DrawStrategies to draw different kinds of diagrams. Subclasses need to overwrite `drawDiagram` which draws the diagram content. This class itself should not be instantiated.
+###Instance methods
+####draw: domainCollection function: functionCollection at: aPoint
+Draws a diagram on a Canvas which starts at `aPoint` which should be the position of the caller. The arguments `domainCollection` and `functionCollection` specify the values to draw. `domainCollection` should be a Collection of x-values and `functionCollection` a Dictionary following the rule: x-value -> Collection of y-values.
+
+#StatBench-IO
+##SBFileParser
+###Class methods
+####readCSVStream: inStream header: hasHeader separator: separator
+With this method CSV files can be opened as a `SBTable`. `inStream` is a `ReadStream` instance that contains CSV data. `hasHeader` is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
+
+####readCSVFile: filename header: hasHeader
+See `readCSVStream: inStream header: hasHeader separator: separator`. `inStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. You can also specify an absolute path. The separator defaults to `','` (a single comma).
+
+####readTSVFile: filename header: hasHeader
+See `readCSVStream: inStream header: hasHeader separator: separator`. `inStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. You can also specify an absolute path. The separator defaults to `Character tab`.
+
+####writeTable: aTable toCSVStream: outStream header: hasHeader separator: separator
+With this method `SBTable` instances can be written to a `StandardFileStream` (`fileStream`). If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. `aBoolean` (header) is a boolean argument that specifies whether or not the given file has column names in its first line. `aCharacter` is the symbol that will be used to split the individual entries in a line.
+
+####writeTable: aTable toCSVFile: fileName header: aBoolean
+See `writeTable: aTable toCSVStream: outStream header: hasHeader separator: separator`. `fileStream` will automatically be opened to the the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `','` (a single comma).
+
+####writeTable: aTable toTSVFile: fileName header: aBoolean
+See `writeTable: aTable toCSVStream: outStream header: hasHeader separator: separator`. `fileStream` will automatically be opened to the file specified in `filename`. If you specify a relative path in `filename`, it will be seen as relative to the directory `Contents/Resources` of the Squeak image. The separator defaults to `Character tab`.
+
 #StatBench-UI
 ##SBDiagramWindow
 ###Class methods
-####openDiagramWithXValues: xValues yValues: yValues type: aSymbol
-Opens an `SystemWindow` that contains a `SBDiagram`. Depending on the type (`aSymbol`), a different diagram will be drawn.
-
+The following methods will open a System Window with a Morph displaying a diagram as its content.
 ####openBarDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex
-See `openDiagramWithXValues: xValues yValues: yValues type: aSymbol`. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes. The type (`aSymbol`) defaults to `#bar`.
+Opens bar diagram with the given values. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes.
 
 ####openBarDiagramWithTable: aTable yColumn: yIndex
 See `openBarDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex`. The values for the given column (`yIndex`) will be automatically extracted and used for the values Y axis. The X values will be incrementing integers, starting at 1. The type (`aSymbol`) defaults to `#bar`.
 
 ####openLineDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex
-See `openDiagramWithXValues: xValues yValues: yValues type: aSymbol`. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes. The type (`aSymbol`) defaults to `#line`.
+Opens line diagram with the given values. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes.
 
 ####openLineDiagramWithTable: aTable yColumn: yIndex
-See `openLineDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex`. The values for the given column (`yIndex`) will be automatically extracted and used for the values Y axis. The X values will be incrementing integers, starting at 1. The type (`aSymbol`) defaults to `#line`.
+See `openLineDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex`. The values for the given column (`yIndex`) will be automatically extracted and used for the values Y axis. The X values will be incrementing integers, starting at 1.
 
-###Instance methods
-####changeTypeTo: aSymbol
-Reformats the contained `SBDiagram` to another diagram type (specified in `aSymbol`). It will automatically be updated.
+####openScatterDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex colorColumn: colorIndex
+Opens scatter plot with the given values. The values for the given columns (`xIndex`, `yIndex`) will be automatically extracted and used for the values on the X and Y axes. `colorIndex` specifies the column after which the entries will be coloured. Two points (x,y) will have the same color if their corresponding value in the column specified by colorIndex is equal.
 
-####changeYRangeTo: aNumber
-Rescales the contained `SBDiagram` to another Y-value scale. The maximal displayable value should be given in `aNumber`.
+####openScatterDiagramWithTable: aTable yColumn: yIndex colorColumn: colorIndex
+See `openScatterDiagramWithTable: aTable xColumn: xIndex yColumn: yIndex colorColumn: colorIndex`. The values for the given column (`yIndex`) will be automatically extracted and used for the values Y axis. The X values will be incrementing integers, starting at 1.
 
 ##SBTableWindow
 ###class methods
@@ -205,3 +192,8 @@ Also returns the Instance which has the SystemWindow as its instance variable.
 ###instance methods
 ####updateContent
 Refills the `SBTableDisplay` contents with the current contents of the set table (with which the `SBTableWindow` was openend). The statistical values will also be recalculated. Used if the table contents are changed.
+
+##SBTableUI
+###class methods
+####open
+Opens a small UI built with the ToolBuilder to display csv/tsv-files in a SBTableWindow.
