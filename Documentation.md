@@ -22,10 +22,10 @@ This method returns the median of the column with the index `aColumn` and return
 
 For more information about the median see SBStatFunctions>>median.
 
-####papeMedianForColumn: 
-This method returns the papeMedian of the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
+####inSetMedianForColumn: 
+This method returns the Median (which is in the Dataset not a average between two median values) of the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
 
-For more information about the papeMedian see SBStatFunctions>>papeMedian.
+For more information about the inSetMedian see SBStatFunctions>>inSetMedian.
 
 ####standardDeviationForColumn: aColumn
 This method returns the standard deviation of the column with the index `aColumn` and returns nil if the column does not exist or does not contain only numbers.
