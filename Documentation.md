@@ -155,7 +155,7 @@ Returns block which when executed returns the maximum of the input Collection.
 ####median
 Returns block which when executed returns the median of the input Collection. This median is the middle element of a Collection with an odd number of elements. If the Collection has an even number of elements the result will be the mean of the two elements in the middle.
 
-####papeMedian
+####inSetMedian
 Returns block which when executed returns the median of the input Collection. This median is guaranteed to be an element of the Collection.
 
 ####mean
@@ -198,7 +198,7 @@ Rescales the contained `SBDiagram` to another Y-value scale. The maximal display
 ##SBTableWindow
 ###class methods
 ####openTable: aTable
-Opens a `SystemWindow` which contains a `SBTableDisplay` with the table as its contents. This `SBTableDisplay` contains the contents of the table with the column names if these exist. It also calculates and displays min, max, mean, papeMedian, standardDeviation and variance for every column that contains only numbers. The minimum of each column will be highlighted green, the papeMedian will be highlighted yellow and the maximum will be highlighted red.
+Opens a `SystemWindow` which contains a `SBTableDisplay` with the table as its contents. This `SBTableDisplay` contains the contents of the table with the column names if these exist. It also calculates and displays min, max, mean, inSetMedian, standardDeviation and variance for every column that contains only numbers. The minimum of each column will be highlighted green, the inSetMedian will be highlighted yellow and the maximum will be highlighted red.
 
 Also returns the Instance which has the SystemWindow as its instance variable.
 
