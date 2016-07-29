@@ -28,7 +28,7 @@
 #Formatting
 ##Spacing
 - '[]' with spaces before and after code
-  - [ :el | statement1 ]
+  - [ statement1 ]
 - '{}' with space before and after code
   - { 1 . 2 . 3 }
 - '()' without spaces before and after code
@@ -38,6 +38,9 @@
 - no dot at the end of methods
 - space between return operator and other statements
   - ^ 123
+- space around dots separating elements in a Collection or Dictionary
+  - Dictionary newFrom: { 1 -> 2 . 3 -> 4 }
+  - { 1 . 2 . 3 . 4 }
 
 ##Cascades
 cascade multiple calls to the same object and long methods
@@ -52,6 +55,26 @@ cascade multiple calls to the same object and long methods
 		isLong: parameter2
 		veryLong: parameter3
 		
+##Asserts/Testing
+###assert:equals:/deny:
+good:
+
+	self
+		assert: value1 equals: value2;
+		assert: boolean1;
+		assert: collection1 isEmpty;
+		deny: value3 = value4;
+		deny: boolean2
+
+bad:
+
+	self
+		assert: value1 = value2;
+		assert: boolean1 equals: true;
+		assert: collection1 size = 0;
+		assert: value3 ~= value4;
+		assert: boolean2 not
+
 
 ##ifTrue:ifFalse:
 ###one line
@@ -83,7 +106,8 @@ cascade multiple calls to the same object and long methods
 
 ###detect: blocks
 	collection detect: [ :currentElement | boolean]
-	ifFound: [ :currentElement | statement1 ]
+	ifFound: [ :currentElement |
+		statement1 ]
 	ifNone: [ statement2 ]
 
 ##Returning values
@@ -94,22 +118,33 @@ good:
 		ifTrue: [ statement1 ]
 		ifFalse: [ statement3 ]
 
+	attribute1 := boolean
+		ifTrue: [ value1 ]
+		ifFalse: [ value2 ]
 bad:
 
 	boolean
 		ifTrue: [ ^ statement1 ]
 		ifFalse: [ ^ statement2 ]
 
+	boolean
+		ifTrue: [ attribute1 := value1 ]
+		ifFalse: [ attribute1 := value2 ]
+
 good:
 
-	^ collection detect: [ :currentElement | boolean ]
-	ifFound: [ :currentElement | statement1 ]
+	^ collection detect: [ :currentElement | 
+		boolean ]
+	ifFound: [ :currentElement |
+		statement1 ]
 	ifNone: [ statement2 ]
 
 bad:
 
-	collection detect: [ :currentElement | boolean ]
-	ifFound: [ :currentElement | ^ statement1 ]
+	collection detect: [ :currentElement |
+		boolean ]
+	ifFound: [ :currentElement |
+		^ statement1 ]
 	ifNone: [ ^ statement2 ]
 
 
